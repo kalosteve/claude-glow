@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>claude-glow theme showcase</title>
+<style>
+* { box-sizing: border-box }
+html, body { margin: 0 }
+body { font: 16px/1.45 system-ui, "Segoe UI", sans-serif }
+p, h1, h2, pre { margin: 0 }
+code { font-family: ui-monospace, Consolas, monospace }
+
+.window {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 14px;
+  color: var(--ink); background: var(--card); text-align: left;
+}
+.wash { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1 }
+.titlebar {
+  flex: 0 0 40px; display: flex; align-items: center; gap: 7px;
+  padding: 0 16px; border-bottom: 1px solid var(--line);
+  background: var(--bar); color: var(--muted); font-size: 13px;
+}
+.conversation {
+  flex: 1; display: flex; flex-direction: column; gap: 10px;
+  padding: 18px 24px; min-height: 0;
+}
+.bubble {
+  align-self: flex-end; max-width: 88%; padding: 9px 14px;
+  border-radius: 16px; background: var(--bubble); color: var(--bubble-ink);
+  box-shadow: 0 12px 26px -12px var(--bubble);
+}
+.reply { font-size: 16px; line-height: 23px }
+.tool {
+  display: flex; align-items: center; gap: 10px; padding: 6px 12px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--secondary); font-size: 13px;
+}
+.tool b, .keyword { color: var(--accent) }
+.tool span { margin-left: auto; color: var(--success) }
+.code {
+  padding: 9px 13px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); font: 15px/21px ui-monospace, Consolas, monospace;
+}
+.name { color: var(--danger) }
+.variable { color: var(--warning) }
+.number { color: var(--pro) }
+.string { color: var(--success) }
+.diff {
+  padding: 3px 12px; border-radius: 6px; color: var(--success);
+  background: color-mix(in srgb, var(--panel) 90%, var(--success));
+  font: 14px/21px ui-monospace, Consolas, monospace;
+}
+.composer { margin-top: auto }
+.prompt {
+  height: 56px; padding: 10px 13px; border: 1px solid var(--line);
+  border-radius: 14px; background: var(--prompt); color: var(--muted);
+}
+
+html { background: #f3f5f2 }
+body { width: 1600px; height: 2164px; color: #13201c }
+main {
+  display: grid; grid-template-rows: repeat(4, 493px); gap: 28px;
+  padding: 54px 64px; width: 100%; height: 100%;
+}
+.theme-heading {
+  height: 44px; display: flex; align-items: center; gap: 16px;
+}
+.theme-heading h2 { font-size: 29px; line-height: 1; letter-spacing: -.035em }
+.theme-heading code {
+  padding: 3px 9px; border-radius: 6px; background: #e5ebe6;
+  color: #334c44; font-size: 15px; line-height: 22px;
+}
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px }
+figure { margin: 0 }
+figcaption { height: 26px; color: #43584e; font-size: 14px; font-weight: 650 }
+.window { height: 423px; box-shadow: 0 16px 30px -20px #13201c55 }
+
+/* Window colors from the theme palettes and approved previews. */
+.pine-light {
+  --card: #F8FBF9; --panel: #FFFFFF; --prompt: #FFFFFF; --ink: #13201C;
+  --secondary: #1A4038; --muted: #51605A; --bar: rgba(255,255,255,.55); --line: #DCE6E1;
+  --bubble: #1F4A42; --bubble-ink: #FFFFFF; --accent: #1F4A42; --danger: #962B1D;
+  --success: #2F7A3E; --warning: #8A5A00; --pro: #2E5F8A;
+}
+.pine-dark {
+  --card: #141D1A; --panel: #1B2A25; --prompt: #1F2D28; --ink: #E9EFEC;
+  --secondary: #C4DAD2; --muted: #A3B0AA; --bar: rgba(20,29,26,.6); --line: #27342F;
+  --bubble: #8CCFBA; --bubble-ink: #0B110F; --accent: #8CCFBA; --danger: #F4A99A;
+  --success: #8FD39A; --warning: #F2C66B; --pro: #2E5F8A;
+}
+.violet-light {
+  --card: #FCF8FF; --panel: #FFFDFF; --prompt: #FFFDFF; --ink: #241234;
+  --secondary: #442E55; --muted: #634E74; --bar: rgba(252,248,255,0.8); --line: #E4D7EF;
+  --bubble: #651FC2; --bubble-ink: #FFFFFF; --accent: #651FC2; --danger: #AA243B;
+  --success: #246937; --warning: #A44900; --pro: #245A9B;
+}
+.violet-dark {
+  --card: #291835; --panel: #2E1C3C; --prompt: #331F41; --ink: #FAF1FF;
+  --secondary: #E0CBEF; --muted: #C7B0D8; --bar: rgba(41,24,53,0.74); --line: #543D62;
+  --bubble: #7832C6; --bubble-ink: #FFFFFF; --accent: #CA9CFF; --danger: #FF8790;
+  --success: #8BDA9E; --warning: #FFBE72; --pro: #90C8FF;
+}
+.wine-light {
+  --card: #FAF3E6; --panel: #FFFAF1; --prompt: #FFFAF1; --ink: #2E1719;
+  --secondary: #553038; --muted: #6E4D4A; --bar: rgba(250,243,230,0.8); --line: #E4D3C0;
+  --bubble: #781335; --bubble-ink: #FFF5E3; --accent: #781335; --danger: #BD3517;
+  --success: #286437; --warning: #795007; --pro: #2F568E;
+}
+.wine-dark {
+  --card: #301B1E; --panel: #361F22; --prompt: #3B2225; --ink: #F8EBD6;
+  --secondary: #EBD2BB; --muted: #D0AE9D; --bar: rgba(48,27,30,0.74); --line: #5C3B3D;
+  --bubble: #842646; --bubble-ink: #FFF1DB; --accent: #CB779A; --danger: #FF9C79;
+  --success: #96D5A5; --warning: #FFD176; --pro: #A3C4FF;
+}
+.lagoon-light {
+  --card: #F6FDFF; --panel: #FCFFFF; --prompt: #FCFFFF; --ink: #102B36;
+  --secondary: #254752; --muted: #3F626F; --bar: rgba(246,253,255,0.8); --line: #CCE6EB;
+  --bubble: #006776; --bubble-ink: #F2FEFF; --accent: #006776; --danger: #AF332F;
+  --success: #27662D; --warning: #815000; --pro: #683DAB;
+}
+.lagoon-dark {
+  --card: #102C39; --panel: #13323F; --prompt: #163644; --ink: #E9FAFF;
+  --secondary: #C4E4ED; --muted: #A7CDD7; --bar: rgba(16,44,57,0.74); --line: #385763;
+  --bubble: #007A8A; --bubble-ink: #FFFFFF; --accent: #62D9EE; --danger: #FF938D;
+  --success: #98DB92; --warning: #FFD278; --pro: #CBAEFF;
+}
+</style>
+</head>
+<body>
+<main aria-label="Claude Glow themes in light and dark mode">
+<section aria-labelledby="pine">
+  <header class="theme-heading">
+    <h2 id="pine">Pine</h2>
+    <code>/glow pine</code>
+  </header>
+  <div class="pair">
+    <figure>
+      <figcaption>Light</figcaption>
+      <article class="window pine-light" aria-label="Pine, light mode">
+        <svg class="wash" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="pine-light-0" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#B5DCC9" stop-opacity="1"/>
+              <stop offset=".55" stop-color="#B5DCC9" stop-opacity="0.3700"/>
+              <stop offset="1" stop-color="#B5DCC9" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="pine-light-1" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#F0A914" stop-opacity="1"/>
+              <stop offset=".55" stop-color="#F0A914" stop-opacity="0.3700"/>
+              <stop offset="1" stop-color="#F0A914" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="pine-light-2" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#CFE6DA" stop-opacity="1"/>
+              <stop offset=".55" stop-color="#CFE6DA" stop-opacity="0.3700"/>
+              <stop offset="1" stop-color="#CFE6DA" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1600" height="1000" fill="#F2F6F4"/>
+          <rect x="-1088" y="300" width="3840" height="1400" fill="url(#pine-light-2)"/>
+          <rect x="-1920" y="-1000" width="3840" height="2000" fill="url(#pine-light-0)"/>
+          <rect x="-160" y="-1100" width="3520" height="2200" fill="url(#pine-light-1)"/>
+        </svg>
+        <header class="titlebar">Claude Code <span aria-hidden="true">·</span> Retry failed requests</header>
+        <div class="conversation">
+          <p class="bubble">Add a retry limit for failed requests.</p>
+          <p class="reply">I capped retries at three attempts. Requests that still fail return the last error.</p>
+          <div class="tool"><b>Bash</b><code>npm test</code><span>12 passed</span></div>
+          <pre class="code"><code><span class="keyword">const</span> <span class="variable">limit</span> = <span class="number">3</span>
+<span class="keyword">if</span> (attempts &gt;= limit) {
+  <span class="keyword">throw</span> <span class="name">Error</span>(<span class="string">'Retry limit reached'</span>)
+}</code></pre>
+          <div class="diff"><code>+ const limit = 3</code></div>
+          <footer class="composer">
+            <div class="prompt">Reply to Claude…</div>
+          </footer>
+        </div>
+      </article>
+    </figure>
+    <figure>
+      <figcaption>Dark</figcaption>
+      <article class="window pine-dark" aria-label="Pine, dark mode">
+        <svg class="wash" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="pine-dark-0" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#3E8F7B" stop-opacity="0.26"/>
+              <stop offset=".55" stop-color="#3E8F7B" stop-opacity="0.0962"/>
+              <stop offset="1" stop-color="#3E8F7B" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="pine-dark-1" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#E9B04A" stop-opacity="0.36"/>
+              <stop offset=".55" stop-color="#E9B04A" stop-opacity="0.1332"/>
+              <stop offset="1" stop-color="#E9B04A" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="pine-dark-2" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#3E8F7B" stop-opacity="0.16"/>
+              <stop offset=".55" stop-color="#3E8F7B" stop-opacity="0.0592"/>
+              <stop offset="1" stop-color="#3E8F7B" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1600" height="1000" fill="#101A17"/>
+          <rect x="-1088" y="300" width="3840" height="1400" fill="url(#pine-dark-2)"/>
+          <rect x="-1920" y="-1000" width="3840" height="2000" fill="url(#pine-dark-0)"/>
+          <rect x="-160" y="-1100" width="3520" height="2200" fill="url(#pine-dark-1)"/>
+        </svg>
+        <header class="titlebar">Claude Code <span aria-hidden="true">·</span> Retry failed requests</header>
+        <div class="conversation">
+          <p class="bubble">Add a retry limit for failed requests.</p>
+          <p class="reply">I capped retries at three attempts. Requests that still fail return the last error.</p>
+          <div class="tool"><b>Bash</b><code>npm test</code><span>12 passed</span></div>
+          <pre class="code"><code><span class="keyword">const</span> <span class="variable">limit</span> = <span class="number">3</span>
+<span class="keyword">if</span> (attempts &gt;= limit) {
+  <span class="keyword">throw</span> <span class="name">Error</span>(<span class="string">'Retry limit reached'</span>)
+}</code></pre>
+          <div class="diff"><code>+ const limit = 3</code></div>
+          <footer class="composer">
+            <div class="prompt">Reply to Claude…</div>
+          </footer>
+        </div>
+      </article>
+    </figure>
+  </div>
+</section>
+<section aria-labelledby="violet">
+  <header class="theme-heading">
+    <h2 id="violet">Violet</h2>
+    <code>/glow violet</code>
+  </header>
+  <div class="pair">
+    <figure>
+      <figcaption>Light</figcaption>
+      <article class="window violet-light" aria-label="Violet, light mode">
+        <svg class="wash" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="violet-light-0" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#B78BEF" stop-opacity="0.38"/>
+              <stop offset=".55" stop-color="#B78BEF" stop-opacity="0.1406"/>
+              <stop offset="1" stop-color="#B78BEF" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="violet-light-1" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#FFA057" stop-opacity="0.96"/>
+              <stop offset=".55" stop-color="#FFA057" stop-opacity="0.3552"/>
+              <stop offset="1" stop-color="#FFA057" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="violet-light-2" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#D1B4F1" stop-opacity="0.42"/>
+              <stop offset=".55" stop-color="#D1B4F1" stop-opacity="0.1554"/>
+              <stop offset="1" stop-color="#D1B4F1" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1600" height="1000" fill="#F8F3FF"/>
+          <rect x="-1088" y="300" width="3840" height="1400" fill="url(#violet-light-2)"/>
+          <rect x="-1920" y="-1000" width="3840" height="2000" fill="url(#violet-light-0)"/>
+          <rect x="-160" y="-1100" width="3520" height="2200" fill="url(#violet-light-1)"/>
+        </svg>
+        <header class="titlebar">Claude Code <span aria-hidden="true">·</span> Retry failed requests</header>
+        <div class="conversation">
+          <p class="bubble">Add a retry limit for failed requests.</p>
+          <p class="reply">I capped retries at three attempts. Requests that still fail return the last error.</p>
+          <div class="tool"><b>Bash</b><code>npm test</code><span>12 passed</span></div>
+          <pre class="code"><code><span class="keyword">const</span> <span class="variable">limit</span> = <span class="number">3</span>
+<span class="keyword">if</span> (attempts &gt;= limit) {
+  <span class="keyword">throw</span> <span class="name">Error</span>(<span class="string">'Retry limit reached'</span>)
+}</code></pre>
+          <div class="diff"><code>+ const limit = 3</code></div>
+          <footer class="composer">
+            <div class="prompt">Reply to Claude…</div>
+          </footer>
+        </div>
+      </article>
+    </figure>
+    <figure>
+      <figcaption>Dark</figcaption>
+      <article class="window violet-dark" aria-label="Violet, dark mode">
+        <svg class="wash" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="violet-dark-0" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#71399B" stop-opacity="0.43"/>
+              <stop offset=".55" stop-color="#71399B" stop-opacity="0.1591"/>
+              <stop offset="1" stop-color="#71399B" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="violet-dark-1" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#A54D2C" stop-opacity="0.9"/>
+              <stop offset=".55" stop-color="#A54D2C" stop-opacity="0.3330"/>
+              <stop offset="1" stop-color="#A54D2C" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="violet-dark-2" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#5A367B" stop-opacity="0.15"/>
+              <stop offset=".55" stop-color="#5A367B" stop-opacity="0.0555"/>
+              <stop offset="1" stop-color="#5A367B" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1600" height="1000" fill="#23132E"/>
+          <rect x="-1088" y="300" width="3840" height="1400" fill="url(#violet-dark-2)"/>
+          <rect x="-1920" y="-1000" width="3840" height="2000" fill="url(#violet-dark-0)"/>
+          <rect x="-160" y="-1100" width="3520" height="2200" fill="url(#violet-dark-1)"/>
+        </svg>
+        <header class="titlebar">Claude Code <span aria-hidden="true">·</span> Retry failed requests</header>
+        <div class="conversation">
+          <p class="bubble">Add a retry limit for failed requests.</p>
+          <p class="reply">I capped retries at three attempts. Requests that still fail return the last error.</p>
+          <div class="tool"><b>Bash</b><code>npm test</code><span>12 passed</span></div>
+          <pre class="code"><code><span class="keyword">const</span> <span class="variable">limit</span> = <span class="number">3</span>
+<span class="keyword">if</span> (attempts &gt;= limit) {
+  <span class="keyword">throw</span> <span class="name">Error</span>(<span class="string">'Retry limit reached'</span>)
+}</code></pre>
+          <div class="diff"><code>+ const limit = 3</code></div>
+          <footer class="composer">
+            <div class="prompt">Reply to Claude…</div>
+          </footer>
+        </div>
+      </article>
+    </figure>
+  </div>
+</section>
+<section aria-labelledby="wine">
+  <header class="theme-heading">
+    <h2 id="wine">Wine</h2>
+    <code>/glow wine</code>
+  </header>
+  <div class="pair">
+    <figure>
+      <figcaption>Light</figcaption>
+      <article class="window wine-light" aria-label="Wine, light mode">
+        <svg class="wash" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="wine-light-0" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#C990A0" stop-opacity="0.38"/>
+              <stop offset=".55" stop-color="#C990A0" stop-opacity="0.1406"/>
+              <stop offset="1" stop-color="#C990A0" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="wine-light-1" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#EFC389" stop-opacity="0.96"/>
+              <stop offset=".55" stop-color="#EFC389" stop-opacity="0.3552"/>
+              <stop offset="1" stop-color="#EFC389" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="wine-light-2" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#E6B9A1" stop-opacity="0.42"/>
+              <stop offset=".55" stop-color="#E6B9A1" stop-opacity="0.1554"/>
+              <stop offset="1" stop-color="#E6B9A1" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1600" height="1000" fill="#F5EDDD"/>
+          <rect x="-1088" y="300" width="3840" height="1400" fill="url(#wine-light-2)"/>
+          <rect x="-1920" y="-1000" width="3840" height="2000" fill="url(#wine-light-0)"/>
+          <rect x="-160" y="-1100" width="3520" height="2200" fill="url(#wine-light-1)"/>
+        </svg>
+        <header class="titlebar">Claude Code <span aria-hidden="true">·</span> Retry failed requests</header>
+        <div class="conversation">
+          <p class="bubble">Add a retry limit for failed requests.</p>
+          <p class="reply">I capped retries at three attempts. Requests that still fail return the last error.</p>
+          <div class="tool"><b>Bash</b><code>npm test</code><span>12 passed</span></div>
+          <pre class="code"><code><span class="keyword">const</span> <span class="variable">limit</span> = <span class="number">3</span>
+<span class="keyword">if</span> (attempts &gt;= limit) {
+  <span class="keyword">throw</span> <span class="name">Error</span>(<span class="string">'Retry limit reached'</span>)
+}</code></pre>
+          <div class="diff"><code>+ const limit = 3</code></div>
+          <footer class="composer">
+            <div class="prompt">Reply to Claude…</div>
+          </footer>
+        </div>
+      </article>
+    </figure>
+    <figure>
+      <figcaption>Dark</figcaption>
+      <article class="window wine-dark" aria-label="Wine, dark mode">
+        <svg class="wash" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="wine-dark-0" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#77304A" stop-opacity="0.43"/>
+              <stop offset=".55" stop-color="#77304A" stop-opacity="0.1591"/>
+              <stop offset="1" stop-color="#77304A" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="wine-dark-1" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#845035" stop-opacity="0.9"/>
+              <stop offset=".55" stop-color="#845035" stop-opacity="0.3330"/>
+              <stop offset="1" stop-color="#845035" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="wine-dark-2" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#64313B" stop-opacity="0.45"/>
+              <stop offset=".55" stop-color="#64313B" stop-opacity="0.1665"/>
+              <stop offset="1" stop-color="#64313B" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1600" height="1000" fill="#28171A"/>
+          <rect x="-1088" y="300" width="3840" height="1400" fill="url(#wine-dark-2)"/>
+          <rect x="-1920" y="-1000" width="3840" height="2000" fill="url(#wine-dark-0)"/>
+          <rect x="-160" y="-1100" width="3520" height="2200" fill="url(#wine-dark-1)"/>
+        </svg>
+        <header class="titlebar">Claude Code <span aria-hidden="true">·</span> Retry failed requests</header>
+        <div class="conversation">
+          <p class="bubble">Add a retry limit for failed requests.</p>
+          <p class="reply">I capped retries at three attempts. Requests that still fail return the last error.</p>
+          <div class="tool"><b>Bash</b><code>npm test</code><span>12 passed</span></div>
+          <pre class="code"><code><span class="keyword">const</span> <span class="variable">limit</span> = <span class="number">3</span>
+<span class="keyword">if</span> (attempts &gt;= limit) {
+  <span class="keyword">throw</span> <span class="name">Error</span>(<span class="string">'Retry limit reached'</span>)
+}</code></pre>
+          <div class="diff"><code>+ const limit = 3</code></div>
+          <footer class="composer">
+            <div class="prompt">Reply to Claude…</div>
+          </footer>
+        </div>
+      </article>
+    </figure>
+  </div>
+</section>
+<section aria-labelledby="lagoon">
+  <header class="theme-heading">
+    <h2 id="lagoon">Lagoon</h2>
+    <code>/glow lagoon</code>
+  </header>
+  <div class="pair">
+    <figure>
+      <figcaption>Light</figcaption>
+      <article class="window lagoon-light" aria-label="Lagoon, light mode">
+        <svg class="wash" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="lagoon-light-0" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#70DDF0" stop-opacity="0.38"/>
+              <stop offset=".55" stop-color="#70DDF0" stop-opacity="0.1406"/>
+              <stop offset="1" stop-color="#70DDF0" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="lagoon-light-1" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#FF9C86" stop-opacity="0.96"/>
+              <stop offset=".55" stop-color="#FF9C86" stop-opacity="0.3552"/>
+              <stop offset="1" stop-color="#FF9C86" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="lagoon-light-2" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#A9E9F0" stop-opacity="0.42"/>
+              <stop offset=".55" stop-color="#A9E9F0" stop-opacity="0.1554"/>
+              <stop offset="1" stop-color="#A9E9F0" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1600" height="1000" fill="#F0FCFF"/>
+          <rect x="-1088" y="300" width="3840" height="1400" fill="url(#lagoon-light-2)"/>
+          <rect x="-1920" y="-1000" width="3840" height="2000" fill="url(#lagoon-light-0)"/>
+          <rect x="-160" y="-1100" width="3520" height="2200" fill="url(#lagoon-light-1)"/>
+        </svg>
+        <header class="titlebar">Claude Code <span aria-hidden="true">·</span> Retry failed requests</header>
+        <div class="conversation">
+          <p class="bubble">Add a retry limit for failed requests.</p>
+          <p class="reply">I capped retries at three attempts. Requests that still fail return the last error.</p>
+          <div class="tool"><b>Bash</b><code>npm test</code><span>12 passed</span></div>
+          <pre class="code"><code><span class="keyword">const</span> <span class="variable">limit</span> = <span class="number">3</span>
+<span class="keyword">if</span> (attempts &gt;= limit) {
+  <span class="keyword">throw</span> <span class="name">Error</span>(<span class="string">'Retry limit reached'</span>)
+}</code></pre>
+          <div class="diff"><code>+ const limit = 3</code></div>
+          <footer class="composer">
+            <div class="prompt">Reply to Claude…</div>
+          </footer>
+        </div>
+      </article>
+    </figure>
+    <figure>
+      <figcaption>Dark</figcaption>
+      <article class="window lagoon-dark" aria-label="Lagoon, dark mode">
+        <svg class="wash" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="lagoon-dark-0" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#126B83" stop-opacity="0.43"/>
+              <stop offset=".55" stop-color="#126B83" stop-opacity="0.1591"/>
+              <stop offset="1" stop-color="#126B83" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="lagoon-dark-1" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#A05557" stop-opacity="0.9"/>
+              <stop offset=".55" stop-color="#A05557" stop-opacity="0.3330"/>
+              <stop offset="1" stop-color="#A05557" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="lagoon-dark-2" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#24576F" stop-opacity="0.45"/>
+              <stop offset=".55" stop-color="#24576F" stop-opacity="0.1665"/>
+              <stop offset="1" stop-color="#24576F" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1600" height="1000" fill="#0C2531"/>
+          <rect x="-1088" y="300" width="3840" height="1400" fill="url(#lagoon-dark-2)"/>
+          <rect x="-1920" y="-1000" width="3840" height="2000" fill="url(#lagoon-dark-0)"/>
+          <rect x="-160" y="-1100" width="3520" height="2200" fill="url(#lagoon-dark-1)"/>
+        </svg>
+        <header class="titlebar">Claude Code <span aria-hidden="true">·</span> Retry failed requests</header>
+        <div class="conversation">
+          <p class="bubble">Add a retry limit for failed requests.</p>
+          <p class="reply">I capped retries at three attempts. Requests that still fail return the last error.</p>
+          <div class="tool"><b>Bash</b><code>npm test</code><span>12 passed</span></div>
+          <pre class="code"><code><span class="keyword">const</span> <span class="variable">limit</span> = <span class="number">3</span>
+<span class="keyword">if</span> (attempts &gt;= limit) {
+  <span class="keyword">throw</span> <span class="name">Error</span>(<span class="string">'Retry limit reached'</span>)
+}</code></pre>
+          <div class="diff"><code>+ const limit = 3</code></div>
+          <footer class="composer">
+            <div class="prompt">Reply to Claude…</div>
+          </footer>
+        </div>
+      </article>
+    </figure>
+  </div>
+</section>
+</main>
+</body>
+</html>

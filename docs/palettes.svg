@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="488" viewBox="0 0 1280 488" role="img" aria-labelledby="title description">
+  <title id="title">Pine, Violet, Wine, and Lagoon palettes</title>
+  <desc id="description">Light and dark backdrop, panel, text, and user bubble colours with hex codes for four themes.</desc>
+  <style>
+    text { font: 18px system-ui, sans-serif; }
+    .name { font-size: 30px; font-weight: 700; }
+    .mode { font-size: 17px; font-weight: 700; }
+    .hex { font: 18px monospace; text-anchor: end; }
+  </style>
+  <g transform="translate(16 16)">
+    <rect width="294" height="456" rx="18" fill="#F2F6F4"/>
+    <text class="name" x="20" y="46" fill="#13201C">Pine</text>
+    <path d="M0 247H294V438Q294 456 276 456H18Q0 456 0 438Z" fill="#101A17"/>
+    <g fill="#13201C">
+      <text class="mode" x="20" y="85">Light</text>
+      <rect x="20" y="101" width="25" height="25" rx="5" fill="#F2F6F4" stroke="#13201C" stroke-opacity=".42"/>
+      <text x="55" y="120">Backdrop</text>
+      <text class="hex" x="274" y="120">#F2F6F4</text>
+      <rect x="20" y="135" width="25" height="25" rx="5" fill="#F8FBF9" stroke="#13201C" stroke-opacity=".42"/>
+      <text x="55" y="154">Panel</text>
+      <text class="hex" x="274" y="154">#F8FBF9</text>
+      <rect x="20" y="169" width="25" height="25" rx="5" fill="#13201C" stroke="#13201C" stroke-opacity=".42"/>
+      <text x="55" y="188">Text</text>
+      <text class="hex" x="274" y="188">#13201C</text>
+      <rect x="20" y="203" width="25" height="25" rx="5" fill="#1F4A42" stroke="#13201C" stroke-opacity=".42"/>
+      <text x="55" y="222">User bubble</text>
+      <text class="hex" x="274" y="222">#1F4A42</text>
+    </g>
+    <g fill="#E9EFEC" transform="translate(0 194)">
+      <text class="mode" x="20" y="85">Dark</text>
+      <rect x="20" y="101" width="25" height="25" rx="5" fill="#101A17" stroke="#E9EFEC" stroke-opacity=".42"/>
+      <text x="55" y="120">Backdrop</text>
+      <text class="hex" x="274" y="120">#101A17</text>
+      <rect x="20" y="135" width="25" height="25" rx="5" fill="#141D1A" stroke="#E9EFEC" stroke-opacity=".42"/>
+      <text x="55" y="154">Panel</text>
+      <text class="hex" x="274" y="154">#141D1A</text>
+      <rect x="20" y="169" width="25" height="25" rx="5" fill="#E9EFEC" stroke="#E9EFEC" stroke-opacity=".42"/>
+      <text x="55" y="188">Text</text>
+      <text class="hex" x="274" y="188">#E9EFEC</text>
+      <rect x="20" y="203" width="25" height="25" rx="5" fill="#8CCFBA" stroke="#E9EFEC" stroke-opacity=".42"/>
+      <text x="55" y="222">User bubble</text>
+      <text class="hex" x="274" y="222">#8CCFBA</text>
+    </g>
+  </g>
+  <g transform="translate(334 16)">
+    <rect width="294" height="456" rx="18" fill="#F8F3FF"/>
+    <text class="name" x="20" y="46" fill="#241234">Violet</text>
+    <path d="M0 247H294V438Q294 456 276 456H18Q0 456 0 438Z" fill="#23132E"/>
+    <g fill="#241234">
+      <text class="mode" x="20" y="85">Light</text>
+      <rect x="20" y="101" width="25" height="25" rx="5" fill="#F8F3FF" stroke="#241234" stroke-opacity=".42"/>
+      <text x="55" y="120">Backdrop</text>
+      <text class="hex" x="274" y="120">#F8F3FF</text>
+      <rect x="20" y="135" width="25" height="25" rx="5" fill="#FCF8FF" stroke="#241234" stroke-opacity=".42"/>
+      <text x="55" y="154">Panel</text>
+      <text class="hex" x="274" y="154">#FCF8FF</text>
+      <rect x="20" y="169" width="25" height="25" rx="5" fill="#241234" stroke="#241234" stroke-opacity=".42"/>
+      <text x="55" y="188">Text</text>
+      <text class="hex" x="274" y="188">#241234</text>
+      <rect x="20" y="203" width="25" height="25" rx="5" fill="#651FC2" stroke="#241234" stroke-opacity=".42"/>
+      <text x="55" y="222">User bubble</text>
+      <text class="hex" x="274" y="222">#651FC2</text>
+    </g>
+    <g fill="#FAF1FF" transform="translate(0 194)">
+      <text class="mode" x="20" y="85">Dark</text>
+      <rect x="20" y="101" width="25" height="25" rx="5" fill="#23132E" stroke="#FAF1FF" stroke-opacity=".42"/>
+      <text x="55" y="120">Backdrop</text>
+      <text class="hex" x="274" y="120">#23132E</text>
+      <rect x="20" y="135" width="25" height="25" rx="5" fill="#291835" stroke="#FAF1FF" stroke-opacity=".42"/>
+      <text x="55" y="154">Panel</text>
+      <text class="hex" x="274" y="154">#291835</text>
+      <rect x="20" y="169" width="25" height="25" rx="5" fill="#FAF1FF" stroke="#FAF1FF" stroke-opacity=".42"/>
+      <text x="55" y="188">Text</text>
+      <text class="hex" x="274" y="188">#FAF1FF</text>
+      <rect x="20" y="203" width="25" height="25" rx="5" fill="#7832C6" stroke="#FAF1FF" stroke-opacity=".42"/>
+      <text x="55" y="222">User bubble</text>
+      <text class="hex" x="274" y="222">#7832C6</text>
+    </g>
+  </g>
+  <g transform="translate(652 16)">
+    <rect width="294" height="456" rx="18" fill="#F5EDDD"/>
+    <text class="name" x="20" y="46" fill="#2E1719">Wine</text>
+    <path d="M0 247H294V438Q294 456 276 456H18Q0 456 0 438Z" fill="#28171A"/>
+    <g fill="#2E1719">
+      <text class="mode" x="20" y="85">Light</text>
+      <rect x="20" y="101" width="25" height="25" rx="5" fill="#F5EDDD" stroke="#2E1719" stroke-opacity=".42"/>
+      <text x="55" y="120">Backdrop</text>
+      <text class="hex" x="274" y="120">#F5EDDD</text>
+      <rect x="20" y="135" width="25" height="25" rx="5" fill="#FAF3E6" stroke="#2E1719" stroke-opacity=".42"/>
+      <text x="55" y="154">Panel</text>
+      <text class="hex" x="274" y="154">#FAF3E6</text>
+      <rect x="20" y="169" width="25" height="25" rx="5" fill="#2E1719" stroke="#2E1719" stroke-opacity=".42"/>
+      <text x="55" y="188">Text</text>
+      <text class="hex" x="274" y="188">#2E1719</text>
+      <rect x="20" y="203" width="25" height="25" rx="5" fill="#781335" stroke="#2E1719" stroke-opacity=".42"/>
+      <text x="55" y="222">User bubble</text>
+      <text class="hex" x="274" y="222">#781335</text>
+    </g>
+    <g fill="#F8EBD6" transform="translate(0 194)">
+      <text class="mode" x="20" y="85">Dark</text>
+      <rect x="20" y="101" width="25" height="25" rx="5" fill="#28171A" stroke="#F8EBD6" stroke-opacity=".42"/>
+      <text x="55" y="120">Backdrop</text>
+      <text class="hex" x="274" y="120">#28171A</text>
+      <rect x="20" y="135" width="25" height="25" rx="5" fill="#301B1E" stroke="#F8EBD6" stroke-opacity=".42"/>
+      <text x="55" y="154">Panel</text>
+      <text class="hex" x="274" y="154">#301B1E</text>
+      <rect x="20" y="169" width="25" height="25" rx="5" fill="#F8EBD6" stroke="#F8EBD6" stroke-opacity=".42"/>
+      <text x="55" y="188">Text</text>
+      <text class="hex" x="274" y="188">#F8EBD6</text>
+      <rect x="20" y="203" width="25" height="25" rx="5" fill="#842646" stroke="#F8EBD6" stroke-opacity=".42"/>
+      <text x="55" y="222">User bubble</text>
+      <text class="hex" x="274" y="222">#842646</text>
+    </g>
+  </g>
+  <g transform="translate(970 16)">
+    <rect width="294" height="456" rx="18" fill="#F0FCFF"/>
+    <text class="name" x="20" y="46" fill="#102B36">Lagoon</text>
+    <path d="M0 247H294V438Q294 456 276 456H18Q0 456 0 438Z" fill="#0C2531"/>
+    <g fill="#102B36">
+      <text class="mode" x="20" y="85">Light</text>
+      <rect x="20" y="101" width="25" height="25" rx="5" fill="#F0FCFF" stroke="#102B36" stroke-opacity=".42"/>
+      <text x="55" y="120">Backdrop</text>
+      <text class="hex" x="274" y="120">#F0FCFF</text>
+      <rect x="20" y="135" width="25" height="25" rx="5" fill="#F6FDFF" stroke="#102B36" stroke-opacity=".42"/>
+      <text x="55" y="154">Panel</text>
+      <text class="hex" x="274" y="154">#F6FDFF</text>
+      <rect x="20" y="169" width="25" height="25" rx="5" fill="#102B36" stroke="#102B36" stroke-opacity=".42"/>
+      <text x="55" y="188">Text</text>
+      <text class="hex" x="274" y="188">#102B36</text>
+      <rect x="20" y="203" width="25" height="25" rx="5" fill="#006776" stroke="#102B36" stroke-opacity=".42"/>
+      <text x="55" y="222">User bubble</text>
+      <text class="hex" x="274" y="222">#006776</text>
+    </g>
+    <g fill="#E9FAFF" transform="translate(0 194)">
+      <text class="mode" x="20" y="85">Dark</text>
+      <rect x="20" y="101" width="25" height="25" rx="5" fill="#0C2531" stroke="#E9FAFF" stroke-opacity=".42"/>
+      <text x="55" y="120">Backdrop</text>
+      <text class="hex" x="274" y="120">#0C2531</text>
+      <rect x="20" y="135" width="25" height="25" rx="5" fill="#102C39" stroke="#E9FAFF" stroke-opacity=".42"/>
+      <text x="55" y="154">Panel</text>
+      <text class="hex" x="274" y="154">#102C39</text>
+      <rect x="20" y="169" width="25" height="25" rx="5" fill="#E9FAFF" stroke="#E9FAFF" stroke-opacity=".42"/>
+      <text x="55" y="188">Text</text>
+      <text class="hex" x="274" y="188">#E9FAFF</text>
+      <rect x="20" y="203" width="25" height="25" rx="5" fill="#007A8A" stroke="#E9FAFF" stroke-opacity=".42"/>
+      <text x="55" y="222">User bubble</text>
+      <text class="hex" x="274" y="222">#007A8A</text>
+    </g>
+  </g>
+</svg>

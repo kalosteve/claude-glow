@@ -1,0 +1,14 @@
+.backup-*/
+BRIEF*.md
+project/
+/violet-dark.png
+.env
+.env.*
+*.log
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+node_modules/
+.claude/
+.codex-attachments/

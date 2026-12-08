@@ -1,0 +1,57 @@
+{
+  "id": "wine",
+  "name": "Wine",
+  "makeColors": {
+    "label": "Wine",
+    "roles": {
+      "accent": "#781335",
+      "danger": "#BD3517",
+      "success": "#286437",
+      "warning": "#795007",
+      "pro": "#2F568E"
+    },
+    "light": {
+      "gray": {
+        "anchors": {
+          "surface-0": "#F5EDDD",
+          "surface-1": "#FAF3E6",
+          "surface-2": "#FFFAF1",
+          "text-primary": "#2E1719",
+          "text-secondary": "#553038",
+          "text-muted": "#6E4D4A"
+        }
+      }
+    },
+    "dark": {
+      "gray": {
+        "anchors": {
+          "surface-0": "#28171A",
+          "surface-1": "#301B1E",
+          "surface-2": "#361F22",
+          "surface-3": "#3B2225",
+          "text-primary": "#F8EBD6",
+          "text-secondary": "#EBD2BB",
+          "text-muted": "#D0AE9D"
+        }
+      }
+    }
+  },
+  "bubble": {
+    "light": {
+      "bg": "#781335",
+      "text": "#FFF5E3"
+    },
+    "dark": {
+      "bg": "#842646",
+      "text": "#FFF1DB"
+    }
+  },
+  "backdrop": {
+    "kind": "scene",
+    "mockCss": {
+      "light": "radial-gradient(ellipse 110% 110% at 0% 0%,rgba(201,144,160,0.38) 0%,rgba(201,144,160,0.14250000000000002) 55%,rgba(201,144,160,0) 100%),radial-gradient(ellipse 110% 110% at 100% 4%,rgba(239,195,137,0.32) 0%,rgba(239,195,137,0.12) 55%,rgba(239,195,137,0) 100%),radial-gradient(ellipse 110% 110% at 52% 100%,rgba(230,185,161,0.42) 0%,rgba(230,185,161,0.1575) 55%,rgba(230,185,161,0) 100%),#F5EDDD",
+      "dark": "radial-gradient(ellipse 110% 110% at 0% 0%,rgba(119,48,74,0.43) 0%,rgba(119,48,74,0.16125) 55%,rgba(119,48,74,0) 100%),radial-gradient(ellipse 110% 110% at 100% 4%,rgba(132,80,53,0.3) 0%,rgba(132,80,53,0.11249999999999999) 55%,rgba(132,80,53,0) 100%),radial-gradient(ellipse 110% 110% at 52% 100%,rgba(100,49,59,0.45) 0%,rgba(100,49,59,0.16875) 55%,rgba(100,49,59,0) 100%),#28171A"
+    },
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 1000\" preserveAspectRatio=\"xMidYMid slice\"><style>.base{fill:#F5EDDD}.glow1{stop-color:#C990A0}.glow2{stop-color:#EFC389}.glow3{stop-color:#E6B9A1}@media (prefers-color-scheme: dark){.base{fill:#28171A}.glow1{stop-color:#77304A}.glow2{stop-color:#845035}.glow3{stop-color:#64313B}radialGradient[id=glow1] stop:first-child{stop-opacity:0.43}radialGradient[id=glow1] stop:nth-child(2){stop-opacity:0.16125}radialGradient[id=glow2] stop:first-child{stop-opacity:0.3}radialGradient[id=glow2] stop:nth-child(2){stop-opacity:0.11249999999999999}radialGradient[id=glow3] stop:first-child{stop-opacity:0.45}radialGradient[id=glow3] stop:nth-child(2){stop-opacity:0.16875}}</style><defs><radialGradient id=\"glow1\" cx=\"0%\" cy=\"0%\" r=\"110%\"><stop class=\"glow1\" offset=\"0%\" stop-opacity=\"0.38\"/><stop class=\"glow1\" offset=\"55%\" stop-opacity=\"0.14250000000000002\"/><stop class=\"glow1\" offset=\"100%\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"glow2\" cx=\"100%\" cy=\"4%\" r=\"110%\"><stop class=\"glow2\" offset=\"0%\" stop-opacity=\"0.32\"/><stop class=\"glow2\" offset=\"55%\" stop-opacity=\"0.12\"/><stop class=\"glow2\" offset=\"100%\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"glow3\" cx=\"52%\" cy=\"100%\" r=\"110%\"><stop class=\"glow3\" offset=\"0%\" stop-opacity=\"0.42\"/><stop class=\"glow3\" offset=\"55%\" stop-opacity=\"0.1575\"/><stop class=\"glow3\" offset=\"100%\" stop-opacity=\"0\"/></radialGradient></defs><rect class=\"base\" width=\"1600\" height=\"1000\"/><rect width=\"1600\" height=\"1000\" fill=\"url(#glow3)\"/><rect width=\"1600\" height=\"1000\" fill=\"url(#glow2)\"/><rect width=\"1600\" height=\"1000\" fill=\"url(#glow1)\"/></svg>"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "claude-glow",
+  "owner": {
+    "name": "kalosteve"
+  },
+  "plugins": [
+    {
+      "name": "themes",
+      "source": "./plugins/themes"
+    }
+  ],
+  "description": "Themes for Claude Code on desktop and mobile."
+}

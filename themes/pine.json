@@ -1,0 +1,16 @@
+{
+  "id": "pine",
+  "name": "Pine",
+  "makeColors": {
+    "label": "Pine",
+    "roles": { "accent": "#1F4A42", "danger": "#962B1D", "success": "#2F7A3E", "warning": "#E9B04A", "pro": "#2E5F8A" },
+    "light": { "gray": { "anchors": { "surface-0": "#F2F6F4", "surface-1": "#F8FBF9", "surface-2": "#FFFFFF", "text-primary": "#13201C", "text-secondary": "#1A4038", "text-muted": "#51605A" } } },
+    "dark": { "gray": { "anchors": { "surface-0": "#0B110F", "surface-1": "#141D1A", "surface-2": "#1B2A25", "surface-3": "#1F2D28", "text-primary": "#E9EFEC", "text-secondary": "#C4DAD2", "text-muted": "#A3B0AA" } } }
+  },
+  "bubble": { "light": { "bg": "#1F4A42", "text": "#FFFFFF" }, "dark": { "bg": "#8CCFBA", "text": "#0B110F" } },
+  "backdrop": {
+    "kind": "scene",
+    "mockCss": { "light": "radial-gradient(...) as in the template", "dark": "..." },
+    "svg": "<svg ...> the full still SVG scene, see rules"
+  }
+}
